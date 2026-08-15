@@ -1,4 +1,4 @@
-# .ross spec v0.1
+# .ross spec v0.2
 
 A `.ross` file is UTF-8 JSON. Readable in any text editor on purpose: a format nobody can inspect by hand does not get adopted, and a format about transparency that is opaque to its own reader is a contradiction.
 
@@ -22,7 +22,7 @@ Field names are Portuguese in v0.1. See open problem 4 in the README.
 | `sujeito` | yes | the single entity the dossier is about |
 | `coleta` | yes | who compiled this file and how |
 | `afirmacoes` | yes | the claims |
-| `assinaturas` | no | cryptographic signatures over the file. Empty in v0.1. |
+| `assinaturas` | no | cryptographic signatures over the file. Empty so far. |
 
 ## `sujeito`
 
@@ -90,7 +90,7 @@ rede_social          social media post
 sem_fonte            no source declared
 ```
 
-The list is closed in v0.1. Unknown classes must be treated as `sem_fonte` by a reader, never silently trusted.
+The list is closed. Unknown classes must be treated as `sem_fonte` by a reader, never silently trusted.
 
 ### `verificacao`
 
@@ -100,13 +100,13 @@ The list is closed in v0.1. Unknown classes must be treated as `sem_fonte` by a 
 | `pendente` | the claim was copied from somewhere without checking the source |
 | `impossivel` | the claim cannot be verified by nature (value judgements, predictions) |
 
+This is the field that makes the format honest. A dossier full of `pendente` scores badly no matter how respectable its source classes look, because "the encyclopedia says so and I did not check" is a weak position and the format says so out loud.
+
 ### On `derivacao`, added in v0.2
 
 The strongest class is not the most authoritative one, it is the one that needs no authority at all. A derivation carries its own verification method: anyone with a pencil can redo it and find out for themselves whether it holds, and who wrote it stops mattering entirely.
 
 This class was added after a handwritten physics derivation turned out to fit none of the v0.1 classes. It was a primary document as an artefact and an interested party's statement as authority, and neither described what it actually was.
-
-This is the field that makes the format honest. A dossier full of `pendente` scores badly no matter how respectable its source classes look, because "the encyclopedia says so and I did not check" is a weak position and the format says so out loud.
 
 ## Reading profiles
 
@@ -131,7 +131,7 @@ File score is the mean of claim scores. Verdict bands used by the reference read
 
 The bands and the arithmetic are reader policy, not file policy. Two readers may legitimately disagree about the same file, and that is the design working rather than failing.
 
-## What v0.1 deliberately does not have
+## What v0.2 deliberately does not have
 
 - Signatures. The `assinaturas` array exists and is empty.
 - Content addressing and revision history.
