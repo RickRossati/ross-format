@@ -1,0 +1,190 @@
+{
+  "formato": "ross/0.1",
+  "sujeito": {
+    "nome": "Master of Puppets",
+    "tipo": "album",
+    "artista": "Metallica",
+    "ano": 1986
+  },
+  "coleta": {
+    "por": "claude-opus-5",
+    "metodo": "memoria do modelo, sem consulta a fonte",
+    "data": "2026-08-14",
+    "aviso": "nenhuma afirmacao deste arquivo foi verificada na fonte original. em ross, isso rebaixa o dossie inteiro."
+  },
+  "afirmacoes": [
+    {
+      "id": "a01",
+      "texto": "Master of Puppets e o terceiro album de estudio do Metallica, lancado em 3 de marco de 1986 pela Elektra Records.",
+      "classe_fonte": "terciaria",
+      "verificacao": "pendente",
+      "fontes": [
+        { "tipo": "compilacao", "ref": "memoria do modelo", "url": null }
+      ]
+    },
+    {
+      "id": "a02",
+      "texto": "Foi gravado no Sweet Silence Studios, em Copenhague, entre setembro e dezembro de 1985, com producao de Flemming Rasmussen e do proprio Metallica.",
+      "classe_fonte": "terciaria",
+      "verificacao": "pendente",
+      "fontes": [
+        { "tipo": "compilacao", "ref": "memoria do modelo", "url": null }
+      ]
+    },
+    {
+      "id": "a03",
+      "texto": "A arte de capa, um cemiterio de cruzes brancas manipuladas por fios, foi pintada por Don Brautigam.",
+      "classe_fonte": "terciaria",
+      "verificacao": "pendente",
+      "fontes": [
+        { "tipo": "compilacao", "ref": "memoria do modelo", "url": null }
+      ]
+    },
+    {
+      "id": "a04",
+      "texto": "O baixista Cliff Burton morreu em 27 de setembro de 1986, na Suecia, quando o onibus da turne saiu da estrada e tombou.",
+      "classe_fonte": "terciaria",
+      "verificacao": "pendente",
+      "fontes": [
+        { "tipo": "compilacao", "ref": "memoria do modelo", "url": null }
+      ]
+    },
+    {
+      "id": "a05",
+      "texto": "A causa do acidente que matou Cliff Burton foi gelo na pista.",
+      "classe_fonte": "autodeclarada",
+      "verificacao": "pendente",
+      "contestada": true,
+      "fontes": [
+        { "tipo": "declaracao", "ref": "motorista do onibus, versao dada na epoca", "url": null }
+      ],
+      "contestacao": [
+        {
+          "texto": "James Hetfield declarou publicamente que caminhou pelo trecho da estrada apos o acidente e nao encontrou gelo nenhum, e passou a duvidar da versao do motorista.",
+          "classe_fonte": "autodeclarada",
+          "por": "James Hetfield",
+          "verificacao": "pendente"
+        },
+        {
+          "texto": "O motorista foi processado e absolvido pela justica sueca.",
+          "classe_fonte": "judicial",
+          "por": "justica da Suecia",
+          "verificacao": "pendente"
+        }
+      ],
+      "nota": "conflito nao resolvido. as duas versoes seguem circulando ha decadas e nenhuma fonte primaria publica encerra a questao."
+    },
+    {
+      "id": "a06",
+      "texto": "Cliff Burton ficou com o beliche onde dormia por ter ganho um jogo de cartas de Kirk Hammett, tirando o as de espadas.",
+      "classe_fonte": "autodeclarada",
+      "verificacao": "pendente",
+      "contestada": true,
+      "fontes": [
+        { "tipo": "declaracao", "ref": "relatos de Kirk Hammett em entrevistas", "url": null }
+      ],
+      "contestacao": [
+        {
+          "texto": "O episodio so existe em relato dos proprios membros da banda, contado anos depois, e detalhes variam entre versoes.",
+          "classe_fonte": "sem_fonte",
+          "por": "observacao do compilador",
+          "verificacao": "pendente"
+        }
+      ],
+      "nota": "folclore de banda. alta circulacao, sustentacao baixa."
+    },
+    {
+      "id": "a07",
+      "texto": "Dave Mustaine reivindica coautoria nao creditada em Leper Messiah.",
+      "classe_fonte": "autodeclarada",
+      "verificacao": "pendente",
+      "contestada": true,
+      "fontes": [
+        { "tipo": "declaracao", "ref": "Dave Mustaine em entrevistas e autobiografia", "url": null }
+      ],
+      "contestacao": [
+        {
+          "texto": "Integrantes do Metallica negam a contribuicao, e o credito oficial do album nao inclui Mustaine na faixa.",
+          "classe_fonte": "autodeclarada",
+          "por": "Metallica",
+          "verificacao": "pendente"
+        }
+      ],
+      "nota": "disputa entre duas partes interessadas, ambas autodeclaradas. ross nao arbitra, so mostra que os dois lados tem a mesma classe de fonte."
+    },
+    {
+      "id": "a08",
+      "texto": "Orion e uma faixa majoritariamente instrumental, e a secao central e frequentemente atribuida ao trabalho de baixo de Cliff Burton.",
+      "classe_fonte": "veiculo",
+      "verificacao": "pendente",
+      "fontes": [
+        { "tipo": "materia", "ref": "cobertura de imprensa musical", "url": null }
+      ]
+    },
+    {
+      "id": "a09",
+      "texto": "O album alcancou a posicao 29 na parada Billboard 200 dos Estados Unidos.",
+      "classe_fonte": "terciaria",
+      "verificacao": "pendente",
+      "fontes": [
+        { "tipo": "compilacao", "ref": "memoria do modelo", "url": null }
+      ],
+      "nota": "numero de parada e exatamente o tipo de dado que precisa de fonte primaria. aqui nao tem."
+    },
+    {
+      "id": "a10",
+      "texto": "E frequentemente descrito como o primeiro album de thrash metal a receber certificacao de platina nos Estados Unidos.",
+      "classe_fonte": "veiculo",
+      "verificacao": "pendente",
+      "contestada": true,
+      "fontes": [
+        { "tipo": "materia", "ref": "repeticao recorrente na imprensa musical", "url": null }
+      ],
+      "contestacao": [
+        {
+          "texto": "Afirmacao de superlativo com definicao movel: depende de onde se traca a fronteira do genero. Sem consulta a base da RIAA, nao se sustenta.",
+          "classe_fonte": "sem_fonte",
+          "por": "observacao do compilador",
+          "verificacao": "pendente"
+        }
+      ]
+    },
+    {
+      "id": "a11",
+      "texto": "O album nao teve videoclipe promocional na epoca do lancamento.",
+      "classe_fonte": "veiculo",
+      "verificacao": "pendente",
+      "fontes": [
+        { "tipo": "materia", "ref": "cobertura de imprensa musical", "url": null }
+      ]
+    },
+    {
+      "id": "a12",
+      "texto": "Em 2016 o album foi incluido no National Recording Registry da Biblioteca do Congresso dos Estados Unidos.",
+      "classe_fonte": "terciaria",
+      "verificacao": "pendente",
+      "fontes": [
+        { "tipo": "compilacao", "ref": "memoria do modelo", "url": null }
+      ],
+      "nota": "essa tem fonte primaria publica e facil (a lista oficial da Biblioteca do Congresso). o dossie so nao foi ate ela."
+    },
+    {
+      "id": "a13",
+      "texto": "Em 2022 a faixa titulo voltou as paradas apos aparecer na quarta temporada de Stranger Things.",
+      "classe_fonte": "veiculo",
+      "verificacao": "pendente",
+      "fontes": [
+        { "tipo": "materia", "ref": "cobertura de imprensa da epoca", "url": null }
+      ]
+    },
+    {
+      "id": "a14",
+      "texto": "Master of Puppets e o melhor album de metal ja gravado.",
+      "classe_fonte": "sem_fonte",
+      "verificacao": "impossivel",
+      "fontes": [],
+      "nota": "afirmacao de valor, nao de fato. ross aceita ela no arquivo, mas marca como nao verificavel por natureza. o cartao penaliza."
+    }
+  ],
+  "assinaturas": []
+}
