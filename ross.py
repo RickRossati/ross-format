@@ -18,6 +18,7 @@ import json
 import sys
 
 CLASSES = {
+    "derivacao": "derivacao reproduzivel pelo leitor",
     "primaria": "documento primario",
     "judicial": "registro judicial",
     "revisada_por_pares": "publicacao revisada por pares",
@@ -32,17 +33,17 @@ CLASSES = {
 # O peso nao mora no arquivo. Mora aqui, no leitor.
 PERFIS = {
     "jornalista": {
-        "primaria": 1.00, "judicial": 0.95, "revisada_por_pares": 0.90,
+        "derivacao": 1.00, "primaria": 1.00, "judicial": 0.95, "revisada_por_pares": 0.90,
         "veiculo": 0.55, "terciaria": 0.30, "autodeclarada": 0.35,
         "fa_site": 0.10, "rede_social": 0.05, "sem_fonte": 0.00,
     },
     "pesquisador": {
-        "primaria": 1.00, "judicial": 0.85, "revisada_por_pares": 1.00,
+        "derivacao": 1.00, "primaria": 1.00, "judicial": 0.85, "revisada_por_pares": 1.00,
         "veiculo": 0.30, "terciaria": 0.20, "autodeclarada": 0.25,
         "fa_site": 0.05, "rede_social": 0.02, "sem_fonte": 0.00,
     },
     "fa": {
-        "primaria": 1.00, "judicial": 0.70, "revisada_por_pares": 0.70,
+        "derivacao": 0.95, "primaria": 1.00, "judicial": 0.70, "revisada_por_pares": 0.70,
         "veiculo": 0.80, "terciaria": 0.75, "autodeclarada": 0.90,
         "fa_site": 0.60, "rede_social": 0.40, "sem_fonte": 0.15,
     },

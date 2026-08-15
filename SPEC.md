@@ -78,6 +78,7 @@ Provenance of the file itself, not of its claims. This is what makes a `.ross` f
 ### Source classes
 
 ```
+derivacao            an argument the reader can redo and check without trusting anyone
 primaria             primary document
 judicial             court record
 revisada_por_pares   peer reviewed work
@@ -98,6 +99,12 @@ The list is closed in v0.1. Unknown classes must be treated as `sem_fonte` by a 
 | `ok` | the compiler went to the source and confirmed the claim |
 | `pendente` | the claim was copied from somewhere without checking the source |
 | `impossivel` | the claim cannot be verified by nature (value judgements, predictions) |
+
+### On `derivacao`, added in v0.2
+
+The strongest class is not the most authoritative one, it is the one that needs no authority at all. A derivation carries its own verification method: anyone with a pencil can redo it and find out for themselves whether it holds, and who wrote it stops mattering entirely.
+
+This class was added after a handwritten physics derivation turned out to fit none of the v0.1 classes. It was a primary document as an artefact and an interested party's statement as authority, and neither described what it actually was.
 
 This is the field that makes the format honest. A dossier full of `pendente` scores badly no matter how respectable its source classes look, because "the encyclopedia says so and I did not check" is a weak position and the format says so out loud.
 

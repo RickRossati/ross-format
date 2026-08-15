@@ -1,0 +1,199 @@
+{
+  "formato": "ross/0.2",
+  "sujeito": {
+    "nome": "An operational spacetime symmetry (ricvil)",
+    "tipo": "construcao-matematica"
+  },
+  "coleta": {
+    "por": "rossgen 0.2 / qwen3:8b local",
+    "metodo": "extracao automatica de texto bruto, sem consulta a fonte original",
+    "data": "2026-08-14",
+    "aviso": "dossie fabricado por modelo de linguagem a partir de um texto. a classe de fonte foi inferida do que o texto alega, nao conferida na fonte. tudo aqui nasce pendente por construcao."
+  },
+  "afirmacoes": [
+    {
+      "id": "a01",
+      "texto": "A New Scientist publicou em 9 de agosto que buracos negros de temperatura zero, que as leis da fisica pareciam proibir, podem realmente existir, segundo pesquisa comentada pela colunista Jacklin Kwan.",
+      "classe_fonte": "veiculo",
+      "verificacao": "pendente",
+      "fontes": [
+        {
+          "tipo": "citada no texto",
+          "ref": "nao declarada",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "a02",
+      "texto": "A materia nao linka o artigo original.",
+      "classe_fonte": "sem_fonte",
+      "verificacao": "pendente",
+      "fontes": []
+    },
+    {
+      "id": "a03",
+      "texto": "Respondendo ao post, o usuario ricvil3 afirmou no Twitter que Robinson-Bertotti e um buraco negro extremal, e que sua metrica surge da composicao de simetrias de dualidade nao abelianas, que formam uma categoria.",
+      "classe_fonte": "rede_social",
+      "verificacao": "pendente",
+      "fontes": [
+        {
+          "tipo": "citada no texto",
+          "ref": "Twitter",
+          "url": null
+        }
+      ],
+      "contestada": true,
+      "contestacao": [
+        {
+          "texto": "Robinson-Bertotti e a geometria de horizonte proximo do Reissner-Nordstrom extremal, e nao o buraco negro em si. Isso e conhecimento padrao de relatividade geral, repetido em livros texto da area.",
+          "classe_fonte": "primaria",
+          "por": "livros texto",
+          "verificacao": "pendente"
+        }
+      ]
+    },
+    {
+      "id": "a04",
+      "texto": "Robinson-Bertotti e a geometria de horizonte proximo do Reissner-Nordstrom extremal, e nao o buraco negro em si. Isso e conhecimento padrao de relatividade geral, repetido em livros texto da area.",
+      "classe_fonte": "primaria",
+      "verificacao": "pendente",
+      "fontes": [
+        {
+          "tipo": "citada no texto",
+          "ref": "livros texto",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "a05",
+      "texto": "Numa folha manuscrita intitulada \"An operational spacetime symmetry\", ricvil define tres operacoes sobre a metrica: inversao do parametro r levando r em 1/r, inversao do elemento de volume levando g_mn em g_mn dividido por menos o determinante de g, e inversao de dualidade levando g_mn no g com indices em cima. Ele afirma que as tres sao involucoes, ou seja, que aplicadas duas vezes voltam a identidade.",
+      "classe_fonte": "terciaria",
+      "verificacao": "pendente",
+      "fontes": [
+        {
+          "tipo": "citada no texto",
+          "ref": "folha manuscrita",
+          "url": null
+        }
+      ],
+      "contestada": true,
+      "contestacao": [
+        {
+          "texto": "Refazendo a algebra da involucao do elemento de volume em quatro dimensoes, com expoente 1, chega-se a que aplicar a operacao duas vezes devolve a metrica multiplicada pelo quadrado do determinante, e nao a metrica original. A operacao so e involucao se o expoente for um meio, ou seja, dividindo pela raiz quadrada de menos o determinante. Portanto a afirmacao de que essa operacao e uma involucao esta incorreta como escrita.",
+          "classe_fonte": "derivacao",
+          "por": "algebra da involucao",
+          "verificacao": "ok"
+        },
+        {
+          "texto": "A operacao que leva g_mn em g com indices em cima nao e tensorial, porque reinterpretar as componentes da metrica inversa como uma nova metrica covariante depende da carta de coordenadas escolhida.",
+          "classe_fonte": "derivacao",
+          "por": "analisese da operacao",
+          "verificacao": "ok"
+        }
+      ]
+    },
+    {
+      "id": "a06",
+      "texto": "Compondo essas operacoes em dez sequencias a partir da metrica de Minkowski em coordenadas esfericas, a sequencia numero 3 produz a metrica menos r ao quadrado dt ao quadrado, mais dr ao quadrado sobre r ao quadrado, mais dteta ao quadrado, mais seno ao quadrado de teta dfi ao quadrado. Essa metrica e AdS2 vezes S2 de raio unitario. A sequencia numero 10 retorna a metrica de Minkowski original. O autor anota no rodape que o mesmo acontece em coordenadas cilindricas.",
+      "classe_fonte": "terciaria",
+      "verificacao": "pendente",
+      "fontes": [
+        {
+          "tipo": "citada no texto",
+          "ref": "folha manuscrita",
+          "url": null
+        }
+      ],
+      "contestada": true,
+      "contestacao": [
+        {
+          "texto": "As tres operacoes nao preservam as equacoes de Einstein. Minkowski e plano e AdS2 vezes S2 e curvo, e existe como solucao de Einstein-Maxwell apenas na presenca de um campo eletromagnetico de intensidade especifica. O procedimento gera metricas, e nao solucoes das equacoes de campo.",
+          "classe_fonte": "derivacao",
+          "por": "analisese das equacoes",
+          "verificacao": "ok"
+        }
+      ]
+    },
+    {
+      "id": "a07",
+      "texto": "Refazendo a passagem numero 1 na mao, o determinante da metrica de Minkowski esferica e menos r elevado a quarta vezes seno ao quadrado de teta, e dividir cada componente por esse valor reproduz exatamente os termos escritos na folha. A conta da passagem 1 esta correta.",
+      "classe_fonte": "derivacao",
+      "verificacao": "ok",
+      "fontes": [
+        {
+          "tipo": "citada no texto",
+          "ref": "passagem 1",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "a08",
+      "texto": "Refazendo a algebra da involucao do elemento de volume em quatro dimensoes, com expoente 1, chega-se a que aplicar a operacao duas vezes devolve a metrica multiplicada pelo quadrado do determinante, e nao a metrica original. A operacao so e involucao se o expoente for um meio, ou seja, dividindo pela raiz quadrada de menos o determinante. Portanto a afirmacao de que essa operacao e uma involucao esta incorreta como escrita.",
+      "classe_fonte": "derivacao",
+      "verificacao": "ok",
+      "fontes": [
+        {
+          "tipo": "citada no texto",
+          "ref": "algebra da involucao",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "a09",
+      "texto": "As tres operacoes nao preservam as equacoes de Einstein. Minkowski e plano e AdS2 vezes S2 e curvo, e existe como solucao de Einstein-Maxwell apenas na presenca de um campo eletromagnetico de intensidade especifica. O procedimento gera metricas, e nao solucoes das equacoes de campo.",
+      "classe_fonte": "derivacao",
+      "verificacao": "ok",
+      "fontes": [
+        {
+          "tipo": "citada no texto",
+          "ref": "analisese das equacoes",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "a10",
+      "texto": "A operacao que leva g_mn em g com indices em cima nao e tensorial, porque reinterpretar as componentes da metrica inversa como uma nova metrica covariante depende da carta de coordenadas escolhida.",
+      "classe_fonte": "derivacao",
+      "verificacao": "ok",
+      "fontes": [
+        {
+          "tipo": "citada no texto",
+          "ref": "analisese da operacao",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "a11",
+      "texto": "A transformacao r levando em 1 sobre r nao e dimensionalmente consistente, ja que r tem dimensao de comprimento. Seria necessario introduzir uma escala L, na forma r levando em L ao quadrado sobre r.",
+      "classe_fonte": "derivacao",
+      "verificacao": "ok",
+      "fontes": [
+        {
+          "tipo": "citada no texto",
+          "ref": "analisese dimensional",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "a12",
+      "texto": "Ricardo afirma que ricvil e seu primo.",
+      "classe_fonte": "autodeclarada",
+      "verificacao": "pendente",
+      "fontes": [
+        {
+          "tipo": "citada no texto",
+          "ref": "Ricardo",
+          "url": null
+        }
+      ]
+    }
+  ],
+  "assinaturas": []
+}

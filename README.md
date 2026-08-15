@@ -42,6 +42,7 @@ Instead, each claim declares only what **class** of source it rests on:
 
 | class | meaning |
 |---|---|
+| `derivacao` | an argument the reader can redo without trusting anyone |
 | `primaria` | primary document |
 | `judicial` | court record |
 | `revisada_por_pares` | peer reviewed work |
@@ -84,6 +85,16 @@ No dependencies beyond the Python standard library.
 ## Why this might matter beyond dossiers
 
 A `.ross` file is a per claim provenance record that a machine can read. Most model hallucination happens because the text a model ingested has no provenance at the sentence level: a rumour and a court record arrive as the same flat prose. A corpus of `.ross` files is a corpus where every sentence already knows where it came from and how weakly it is held.
+
+## Manufacturing dossiers on a GPU
+
+`rossgen.py` turns raw text into a valid `.ross` file with a local model through ollama. Claims get split, source classes get inferred from what the text alleges, and an embedding pass narrows candidate pairs before the model judges which ones actually contradict each other.
+
+```bash
+python3 rossgen.py input.txt --sujeito "Subject" --tipo album
+```
+
+The generator is itself exactly the kind of weak source this format exists to expose, so it is not allowed to flatter itself: everything it emits is born with `verificacao: pendente` and the model name stamped into `coleta.por`. A dossier written by a machine says so on its own first screen.
 
 ## Open problems
 
