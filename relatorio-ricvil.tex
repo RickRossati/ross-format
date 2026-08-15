@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=2.6cm,bottom=2.5cm,left=2.7cm,right=2.7cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{enumerate}
+\usepackage[colorlinks=true,linkcolor=tinta,urlcolor=acento,citecolor=acento]{hyperref}
+
+\definecolor{tinta}{HTML}{15202B}
+\definecolor{acento}{HTML}{1F5C8B}
+\definecolor{verifica}{HTML}{1B6B4A}
+\definecolor{alerta}{HTML}{9C3B21}
+\definecolor{palha}{HTML}{F5F2EC}
+\definecolor{cinza}{HTML}{6B7480}
+
+\hypersetup{pdftitle={Uma simetria operacional do espaco-tempo: verificacao simbolica},
+            pdfauthor={Verificacao a pedido de Ricardo Rossati}}
+
+\titleformat{\section}{\color{tinta}\Large\bfseries}{\color{acento}\thesection}{0.7em}{}
+\titleformat{\subsection}{\color{tinta}\large\bfseries}{\color{acento}\thesubsection}{0.7em}{}
+\titlespacing{\section}{0pt}{1.6em}{0.7em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{cinza}Uma simetria operacional do espaço-tempo}
+\fancyhead[R]{\footnotesize\color{cinza}verificação simbólica}
+\fancyfoot[C]{\footnotesize\color{cinza}\thepage}
+
+\newsavebox{\cx}
+\newcommand{\caixacor}{acento}
+\newenvironment{caixa}[1][acento]%
+{\renewcommand{\caixacor}{#1}\begin{lrbox}{\cx}\begin{minipage}{\dimexpr\linewidth-26pt\relax}}%
+{\end{minipage}\end{lrbox}\par\medskip\noindent
+ \begin{tikzpicture}\node[draw=\caixacor!45,fill=\caixacor!6,rounded corners=3pt,line width=0.9pt,inner sep=12pt]{\usebox{\cx}};\end{tikzpicture}\par\medskip}
+
+\newcommand{\Fop}{\ensuremath{\mathcal{F}}}
+\newcommand{\Rop}{\ensuremath{\mathcal{R}}}
+\newcommand{\Gop}{\ensuremath{\mathcal{G}}}
+\newcommand{\ok}{\textcolor{verifica}{\textbf{confere}}}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{tinta} Uma simetria operacional do espaço-tempo}\\[0.35em]
+{\large\color{acento} verificação simbólica completa da construção de ricvil}\\[1.2em]
+{\small\color{cinza} 15 de agosto de 2026 \quad$\cdot$\quad todo o código é reproduzível}
+\end{center}
+
+\vspace{0.6em}
+
+\begin{caixa}[verifica]
+{\bfseries Resultado principal.} As operações $\Fop$ e $\Rop$ não conseguem sair da classe conforme do espaço plano. O tensor de Weyl é identicamente nulo em \emph{todos} os passos da cadeia, e não apenas nos pontos de chegada. Por isso Bertotti-Robinson e BTZ não aparecem por coincidência: eles são os únicos lugares onde a construção poderia aterrissar. A extremalidade também deixa de ser escolha e passa a ser consequência, porque AdS$_2\times S^2$ só é conformemente plano quando os dois raios são iguais, que é exatamente a condição de extremalidade.
+\end{caixa}
+
+\section{O que foi feito}
+
+Este documento verifica, por computação simbólica, as afirmações da folha manuscrita \textit{An operational spacetime symmetry} e das mensagens que a acompanharam. Cada afirmação foi refeita do zero em \texttt{sympy}, sem confiar em nenhuma conta prévia. O que confere está marcado como tal, o que não confere está apontado, e o que era asserção sem conta agora tem conta.
+
+Três resultados saíram da verificação e nenhum deles estava enunciado antes:
+
+\begin{enumerate}
+\item O campo eletromagnético que fecha Einstein-Maxwell no caso esférico, exibido explicitamente, com a carga travada pela geometria.
+\item A confirmação de que o caso cilíndrico é BTZ, e em que sentido preciso ele é.
+\item O mecanismo que explica os dois: a construção não sai da classe conforme.
+\end{enumerate}
+
+\section{As três operações}
+
+Com $c=1$ e partindo de $ds^2 = g_{\mu\nu}dx^\mu dx^\nu$, a folha define:
+
+\begin{align*}
+\Rop &:\; r \longmapsto \tfrac{1}{r}
+&&\text{inversão do parâmetro } r\\[0.35em]
+\Fop &:\; g_{\mu\nu} \longmapsto \frac{g_{\mu\nu}}{\sqrt{-\det g_{\mu\nu}}}
+&&\text{inversão do elemento de volume}\\[0.35em]
+\Gop &:\; g_{\mu\nu} \longmapsto g^{\mu\nu}
+&&\text{inversão de dualidade}
+\end{align*}
+
+Duas observações que determinam tudo o que vem depois.
+
+A raiz quadrada no denominador de $\Fop$ é essencial, e é o que faz a operação ser involução. Como $\det g = -(\det e)^2$ para assinatura lorentziana, tem-se $\sqrt{-\det g} = |\det e|$, de modo que $\Fop$ é exatamente a divisão da métrica pelo determinante da tetrada. Sem a raiz, com expoente $1$, a dupla aplicação devolveria $g_{\mu\nu}(\det g)^2$ e a involução falharia.
+
+E o ponto estrutural: {\bfseries $\Fop$ é um reescalonamento de Weyl} (multiplica a métrica por um escalar) e {\bfseries $\Rop$ é uma mudança de coordenada}. Nenhuma das duas altera a classe conforme. Guarde isso, porque é a chave do artigo inteiro.
+
+\section{Cadeia esférica}
+
+Partindo de $ds^2 = -dt^2+dr^2+r^2d\theta^2+r^2\sin^2\!\theta\, d\phi^2$:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}c l c@{}}
+\toprule
+passo & métrica obtida & folha \\
+\midrule
+$\Fop$ &
+$\displaystyle \frac{-dt^2+dr^2}{r^2\sin\theta} + \frac{d\theta^2}{\sin\theta} + \sin\theta\, d\phi^2$ & \ok \\
+$\Rop\circ\Fop$ &
+$\displaystyle -\frac{r^2dt^2}{\sin\theta} + \frac{dr^2}{r^2\sin\theta} + \frac{d\theta^2}{\sin\theta} + \sin\theta\, d\phi^2$ & \ok \\
+$\Fop\circ\Rop\circ\Fop$ &
+$\displaystyle -r^2dt^2 + \frac{dr^2}{r^2} + d\theta^2 + \sin^2\!\theta\, d\phi^2$ & \ok \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+O terceiro passo é AdS$_2\times S^2$ com ambos os raios unitários, confirmado por igualdade simbólica e não por semelhança de forma. O escalar de Ricci dá exatamente zero.
+
+Esse zero não é decorativo. O tensor de energia-momento de Maxwell tem traço nulo em quatro dimensões, e o traço da equação de Einstein dá $R = -8\pi T$. Logo {\bfseries toda} solução de Einstein-Maxwell obrigatoriamente satisfaz $R=0$. A métrica gerada pelas três operações passa nesse teste, que poderia ter falhado e não falhou.
+
+\section{O campo eletromagnético, exibido}
+
+A pergunta seguinte é se a métrica é apenas compatível com Einstein-Maxwell ou se é solução de fato. Com o ansatz de campo elétrico radial $F_{tr}=E$, as quatro componentes da equação de Einstein dão:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l r c l@{}}
+\toprule
+componente & $G_{\mu\nu}$ & & $8\pi T_{\mu\nu}$ \\
+\midrule
+$tt$        & $r^2$            & $=$ & $E^2 r^2$ \\
+$rr$        & $-1/r^2$         & $=$ & $-E^2/r^2$ \\
+$\theta\theta$ & $1$           & $=$ & $E^2$ \\
+$\phi\phi$  & $\sin^2\!\theta$ & $=$ & $E^2\sin^2\!\theta$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+As quatro dão a mesma condição, $E=\pm 1$, e o resíduo do sistema de Einstein-Maxwell é exatamente zero nas quatro componentes. As equações de Maxwell também fecham: com $\sqrt{-g}=|\sin\theta|$, as quatro divergências $\partial_\mu(\sqrt{-g}\,F^{\mu\nu})$ se anulam.
+
+\begin{caixa}[verifica]
+A métrica é solução exata de Einstein-Maxwell, com o campo exibido. Mais que isso: {\bfseries a carga não é livre}. Com os raios unitários que as operações produzem, $E$ fica travado em $\pm 1$, ou seja $Q = L_{\text{AdS}} = a_{S^2}$, que é precisamente a condição de extremalidade. A construção não cai perto de um objeto extremal, cai exatamente no ponto extremal e determina a carga.
+\end{caixa}
+
+\section{Cadeia cilíndrica e o BTZ}
+
+Partindo de $ds^2 = -dt^2+dr^2+r^2d\phi^2+dz^2$, a mesma sequência de operações:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}c l c@{}}
+\toprule
+passo & métrica obtida & folha \\
+\midrule
+$1$ & $\displaystyle \frac{-dt^2+dr^2+dz^2}{r} + r\,d\phi^2$ & \ok \\
+$2$ & $\displaystyle -r\,dt^2 + \frac{dr^2}{r^3} + \frac{d\phi^2}{r} + r\,dz^2$ & \ok \\
+$3$ & $\displaystyle -r^2dt^2 + \frac{dr^2}{r^2} + d\phi^2 + r^2dz^2$ & \ok \\
+$4$ & $\displaystyle \frac{-dt^2+dr^2+dz^2}{r^2} + d\phi^2$ & \ok \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No passo 3, o setor $(t,r,z)$ é idêntico, por igualdade simbólica, à métrica BTZ sem massa na forma de Poincaré, e a direção $\phi$ que sobra fica plana, com $g_{\phi\phi}=1$. O escalar de Ricci do setor tridimensional é $-6$, que é AdS$_3$ de raio unitário.
+
+Lido em quatro dimensões, o resultado exige matéria anisotrópica, já que $G_{\mu\nu}/g_{\mu\nu} = (1,1,3,1)$ não é proporcional a $g_{\mu\nu}$ e portanto não vem de constante cosmológica. Mas a direção $\phi$ está completamente desacoplada. Descartando ela e lendo o resultado como genuinamente tridimensional:
+\[
+G_{\mu\nu} + \Lambda\, g_{\mu\nu} = 0 \quad\text{com}\quad \Lambda = -1,
+\]
+verificado como identidade exata. É vácuo de Einstein tridimensional com constante cosmológica negativa, ou seja, BTZ sem massa.
+
+\subsection{A identificação com a equação (2.26)}
+
+Introduzindo coordenadas de cone de luz $\lambda_\pm = z \pm t$, tem-se $d\lambda_+ d\lambda_- = dz^2 - dt^2$, e o passo 4 se escreve
+\[
+ds^2 = \frac{d\lambda_+ d\lambda_- + dr^2}{r^2} + d\phi^2 .
+\]
+A forma de Poincaré de AdS$_3$ usada na literatura do BTZ extremal é
+\[
+ds^2 = \frac{\ell^2}{z^2}\left(d\lambda_+ d\lambda_- + dz^2\right).
+\]
+Com $\ell = 1$ e renomeando $z$ por $r$, os três primeiros termos são a mesma métrica. A identificação está correta, e é precisamente a forma que aquela referência toma como ponto de partida para construir a solução extremal $M=|J|/\ell$ por quociente discreto.
+
+\section{Por que não é coincidência}
+
+Esta é a parte que explica todas as anteriores.
+
+$\Fop$ é um reescalonamento de Weyl e $\Rop$ é um difeomorfismo. Nenhuma das duas consegue alterar a classe conforme de uma métrica. Como o ponto de partida é o espaço plano, que é trivialmente conformemente plano, {\bfseries tudo que $\Fop$ e $\Rop$ produzem é conformemente plano por construção}. Não é sorte, é impossível ser outra coisa.
+
+Verificado explicitamente, e não só nos pontos de chegada:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l c c@{}}
+\toprule
+passo da cadeia cilíndrica & escalar de Ricci & tensor de Weyl \\
+\midrule
+início (Minkowski) & $0$ & $\equiv 0$ \\
+$1\;\;\Fop$ & $-3/2r$ & $\equiv 0$ \\
+$2\;\;\Rop$ & $-3r/2$ & $\equiv 0$ \\
+$3\;\;\Fop$ & $-6$ & $\equiv 0$ \\
+$4\;\;\Rop$ & $-6$ & $\equiv 0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+E o fecho do argumento: Bertotti-Robinson é essencialmente a única solução conformemente plana de Einstein-Maxwell com campo não nulo. Se o procedimento só sabe produzir espaço conformemente plano, e se o setor eletromagnético sobrevive porque a ação de Maxwell é conformemente invariante em quatro dimensões, então não havia outro lugar onde a construção pudesse cair.
+
+\subsection{A extremalidade também é consequência}
+
+Calculando o tensor de Weyl de AdS$_2\times S^2$ com o raio da esfera deixado livre em $a$:
+\[
+C_{\mu\nu\rho\sigma} \;\propto\; \frac{a^2\,(1-a^2)\sin^2\!\theta}{3},
+\]
+que se anula se e somente se $a=1$, isto é, quando o raio do AdS$_2$ iguala o raio do $S^2$. Essa é exatamente a condição de extremalidade.
+
+\begin{caixa}[verifica]
+A extremalidade não foi imposta em nenhum momento e não é coincidência: ela é a condição de planura conforme escrita em outra linguagem. É por isso que o campo eletromagnético saiu travado em $E=\pm1$ na seção anterior.
+\end{caixa}
+
+\section{Uma previsão que pode derrubar tudo isto}
+
+Se $\Fop$ e $\Rop$ não saem da classe conforme, então segue imediatamente:
+
+\begin{caixa}[alerta]
+{\bfseries Previsão.} Nenhuma carta de coordenadas e nenhuma sequência de $\Fop$ e $\Rop$ pode produzir Schwarzschild, Kerr ou Reissner-Nordström não extremal. Os três têm tensor de Weyl não nulo. Basta uma delas aparecer para derrubar toda a análise deste documento.
+\end{caixa}
+
+É o que torna a construção um objeto científico e não uma curiosidade: ela agora afirma algo que pode ser falso, e se for falso alguém consegue mostrar.
+
+\section{Onde está o território inexplorado}
+
+A terceira operação foi testada quanto à mesma restrição, e o resultado inverte a leitura natural da folha:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l c@{}}
+\toprule
+operação aplicada a Minkowski esférica & tensor de Weyl \\
+\midrule
+$\Gop$ & $\neq 0$ \\
+$\Gop\circ\Fop$ & $\neq 0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\bfseries $\Gop$ quebra a planura conforme.} E isso revela a estrutura escondida na folha original:
+
+\begin{itemize}
+\item Os passos 1 a 5 usam somente $\Fop$ e $\Rop$. São os que contêm Bertotti-Robinson e BTZ. São os resultados reconhecíveis, e são os \emph{obrigatórios}.
+\item Os passos 6 a 10 trazem $\Gop$. São os únicos que saem da classe conforme, e portanto os únicos onde pode aparecer geometria com Weyl não nulo, isto é, buraco negro propriamente dito em vez de geometria de horizonte próximo.
+\end{itemize}
+
+A parte da folha que reproduz coisas conhecidas é a parte forçada. A parte que ninguém examinou é onde pode haver coisa nova.
+
+Isso também responde a uma pergunta que ficou em aberto na discussão: qual é o invariante que a estrutura algébrica preserva. Para o subgrupo gerado por $\Fop$ e $\Rop$, o invariante tem nome e é a classe conforme. $\Gop$ é o gerador que a quebra. Isso é estrutura de grupo com um subgrupo distinguido, e é enunciável como teorema.
+
+\section{O que ainda falta}
+
+Em ordem de retorno sobre esforço:
+
+\begin{enumerate}
+\item {\bfseries Os passos 6 a 10 completos}, com tensor de Weyl e tensor de energia-momento de cada um. Se algum tiver Weyl não nulo e fonte fisicamente razoável, a construção deixou de recuperar o conhecido e passou a produzir o novo. É o passo de maior valor.
+\item {\bfseries A demonstração de que $\Gop$ realmente gera torção} à la Einstein-Cartan. Hoje é asserção. Precisa exibir qual conexão se constrói e qual é a parte antissimétrica dela. Vale notar que torção e não metricidade são objetos distintos na decomposição métrico-afim, e será preciso escolher qual dos dois está em jogo.
+\item {\bfseries Os objetos e morfismos da categoria}, explicitamente. Três involuções que não comutam formam um grupo, e todo grupo é trivialmente uma categoria de um objeto só, o que não carrega conteúdo. Com a classe conforme identificada como invariante, agora há o que enunciar.
+\item {\bfseries A citação do artigo} sobre dualidade e transformação conforme mencionado na discussão. Sem a referência, o argumento não pode ser conferido por ninguém.
+\end{enumerate}
+
+Uma observação de redação, não de conteúdo: a frase ``torção não respeita difeomorfismos'' está incorreta como escrita, já que torção é um tensor e se transforma tensorialmente sob difeomorfismos. O que provavelmente se quer dizer é que a conexão deixa de ser a de Levi-Civita, isto é, não é mais determinada apenas pela métrica. Um revisor marcaria essa.
+
+\section{Reprodução}
+
+Todo o código está público, sem dependências além de \texttt{sympy}:
+
+\begin{caixa}[acento]
+\centering \url{https://github.com/RickRossati/ross-format}
+\end{caixa}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l l@{}}
+\toprule
+arquivo & o que faz \\
+\midrule
+\texttt{ricvil\_check.py} & refaz as duas cadeias e identifica os pontos de chegada \\
+\texttt{ricvil\_maxwell.py} & resolve o campo eletromagnético e testa a fonte exigida \\
+\texttt{ricvil\_weyl.py} & calcula os tensores de Weyl e testa a planura conforme \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+O repositório é, na origem, de outro projeto: \texttt{.ross}, um formato de arquivo para dossiês em que cada afirmação carrega a classe da fonte que a sustenta. A verificação desta folha entrou lá porque motivou a criação da classe mais forte daquele formato, chamada \emph{derivação}: a de argumentos que carregam consigo o próprio método de verificação, e que por isso não dependem da autoridade de quem os escreveu. Qualquer pessoa com lápis refaz e descobre sozinha se prestam. É o que estes três arquivos são.
+
+\section{Nota de honestidade}
+
+Duas correções ao que foi dito antes desta verificação, registradas porque um documento sobre procedência não deveria esconder as próprias.
+
+Numa primeira leitura da folha, feita a partir de uma fotografia de baixa resolução, a raiz quadrada no denominador de $\Fop$ não estava visível, e foi levantada a objeção de que a operação não seria involutiva. A objeção estava correta para expoente $1$ e é irrelevante para a operação de fato escrita. O erro foi de leitura, não de álgebra.
+
+Pela mesma razão, a conferência do primeiro passo da cadeia esférica anunciada naquela ocasião validava uma conta que não era a da folha. Uma derivação correta sobre uma premissa mal lida continua errada, e nenhuma classificação de fonte protege contra isso.
+
+\vspace{1.4em}
+\hrule
+\vspace{0.7em}
+{\footnotesize\color{cinza}
+Verificação simbólica executada por Claude Opus 5 a pedido de Ricardo Rossati, em 15 de agosto de 2026, sobre a folha manuscrita \textit{An operational spacetime symmetry} de ricvil. Nenhum resultado deste documento depende de confiar em quem o escreveu: todos os cálculos estão em código público e refazíveis em uma máquina comum em poucos minutos.
+}
+
+\end{document}
